@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "Intucate SQI Calculator API",
+    "description": "API collection for SQI Calculator endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Save Diagnostic Prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Generate a 20-question diagnostic covering most topics and concepts. Difficulty split: 20% Easy, 30% Medium, 50% Hard. Importance: 50% A, 30% B, 20% C. 50% Practical / 50% Theory. Case=5%.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/prompt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "prompt"]
+        }
+      }
+    },
+    {
+      "name": "Get Diagnostic Prompt",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/prompt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "prompt"]
+        }
+      }
+    },
+    {
+      "name": "Compute SQI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentData\": {\n    \"student_id\": \"S001\",\n    \"attempts\": [\n      {\n        \"topic\": \"Borrowing Costs\",\n        \"concept\": \"Definitions\",\n        \"importance\": \"A\",\n        \"difficulty\": \"M\",\n        \"type\": \"Theory\",\n        \"case_based\": false,\n        \"correct\": false,\n        \"marks\": 2,\n        \"neg_marks\": 0.5,\n        \"expected_time_sec\": 90,\n        \"time_spent_sec\": 130,\n        \"marked_review\": true,\n        \"revisits\": 1\n      },\n      {\n        \"topic\": \"Borrowing Costs\",\n        \"concept\": \"Capitalisation\",\n        \"importance\": \"A\",\n        \"difficulty\": \"H\",\n        \"type\": \"Practical\",\n        \"case_based\": true,\n        \"correct\": true,\n        \"marks\": 2,\n        \"neg_marks\": 0.5,\n        \"expected_time_sec\": 150,\n        \"time_spent_sec\": 140,\n        \"marked_review\": false,\n        \"revisits\": 1\n      }\n    ]\n  },\n  \"diagnosticPromptVersion\": \"v1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/compute-sqi",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "compute-sqi"]
+        }
+      }
+    }
+  ]
+}
+
